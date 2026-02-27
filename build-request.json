@@ -1,0 +1,183 @@
+{
+  "kind": "build_request",
+  "title": "Add Financial Insights Engine, Spending Pattern Analysis, and Visual Analytics",
+  "projectName": "FinancePilot AI",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "text": "Extend the backend actor to compute and expose financial insights as a query function. The function must return: (1) the highest spending category for the current month, (2) total spending for the current month vs. the previous month, (3) percentage increase or decrease in spending between the two months, and (4) a weekly spending summary (total per week for the current month, indexed by week number). Derive all values from existing expense records stored in stable state.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Highest spending category this month",
+          "Monthly spending comparison with previous month",
+          "Percentage increase or decrease in spending",
+          "Weekly spending summary"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A query function returns the highest spending category name and its total amount for the current calendar month.",
+        "The function returns current month total spending and previous month total spending as numeric values.",
+        "A percentage change value (positive = increase, negative = decrease) between current and previous month is returned.",
+        "Weekly totals for the current month are returned, each entry containing a week index and total amount.",
+        "All values are derived in real-time from existing expense records without additional stable state beyond what already exists."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Extend the backend actor to compute and expose spending pattern analysis as a query function. The function must return: (1) rising expense categories (categories whose spending increased month-over-month), (2) unusual spending spikes (any single expense or weekly total that exceeds 2× the category's average weekly spend), and (3) the top 3 spending categories by total amount for the current month.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Detect rising expense categories",
+          "Identify unusual spending spikes",
+          "Show top 3 spending areas"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Rising categories are identified by comparing current month per-category totals to previous month totals; any category with a positive delta is flagged.",
+        "Spending spikes are flagged when a single expense amount or a weekly category total exceeds twice the category's computed average weekly spending.",
+        "Exactly the top 3 categories by current-month spend are returned (or fewer if fewer than 3 categories have expenses), ordered descending.",
+        "The query is callable from the frontend and returns structured, typed data."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Store per-month spending summaries in stable storage on the backend. After any expense is added or modified, recompute and persist a monthly summary record containing: total spend, per-category totals, and week-by-week totals for that month. Expose a query to retrieve the summary for any given year-month key.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Store monthly summaries",
+          "Generate real-time calculations",
+          "Ensure fast data retrieval"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Monthly summaries are stored in a stable HashMap keyed by a year-month string (e.g., '2024-07').",
+        "Summaries are recomputed and persisted whenever an expense record is created or deleted.",
+        "A query function accepts a year-month key and returns the stored summary or a null/empty value if no data exists.",
+        "Retrieval latency is bounded by the summary lookup, not a full scan of all expense records."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Create a Financial Insights section on the dashboard page that displays auto-generated insight summary cards. Each card must show one insight: (1) highest spending category this month with amount, (2) month-over-month spending change with percentage and directional arrow, (3) top 3 spending areas as a ranked list with amounts, and (4) weekly spending summary as a compact table or list. Cards must refresh automatically after a new expense is added by invalidating the relevant React Query cache.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Show insights in summary cards",
+          "Highlight important financial changes",
+          "Update analytics automatically when new expense is added"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A dedicated 'Financial Insights' section appears on the Dashboard page below existing budget overview components.",
+        "Four insight cards are rendered: highest category, month-over-month change, top 3 areas, and weekly summary.",
+        "Month-over-month card shows a green downward arrow for decreases and a red upward arrow for increases.",
+        "Top 3 spending areas card shows rank, category name, and formatted currency amount.",
+        "Weekly summary card shows each week's index (e.g., Week 1, Week 2) and its total spend.",
+        "After any expense mutation, the insights query key is invalidated so cards re-fetch updated data automatically."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create a Spending Pattern Analysis section on the dashboard that displays pattern cards for: (1) rising expense categories (badge list of category names with their increase percentage), (2) spending spike alerts (list of flagged categories or individual expenses with spike amounts), and (3) a visual top-3 spending areas breakdown. If no patterns are detected, show a neutral 'No unusual patterns detected' state for each card.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Detect rising expense categories",
+          "Identify unusual spending spikes",
+          "Show top 3 spending areas"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A 'Spending Patterns' section is rendered on the Dashboard below the Financial Insights section.",
+        "Rising categories are shown as colored badges listing each category name and its month-over-month percentage increase.",
+        "Spending spikes section lists each flagged item with category name, spike amount, and how much it exceeds the average.",
+        "Each card shows a neutral empty state message when no patterns are detected.",
+        "Pattern data is fetched via a dedicated React Query hook connected to the backend spending pattern analysis query."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Build a Visual Analytics page (or dedicated tab/section accessible from the dashboard or navigation) containing four interactive charts using a charting library (Recharts or similar): (1) a line chart showing monthly spending trend over the last 6 months, (2) a bar chart comparing per-category spending for the current month, (3) a grouped or stacked bar chart comparing budget limit vs. actual spending per category, and (4) a bar or column chart showing weekly expense totals for the current month. Charts must be responsive and labeled with currency-formatted values.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Monthly spending trend line chart",
+          "Category comparison bar chart",
+          "Budget vs actual spending comparison",
+          "Weekly expense summary chart",
+          "Interactive charts"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A Visual Analytics route/page is accessible from the app navigation header.",
+        "Monthly trend line chart renders up to 6 data points (one per month) on the X-axis with total spend on the Y-axis.",
+        "Category bar chart renders one bar per expense category for the current month, sorted descending by amount.",
+        "Budget vs. actual chart renders paired bars (budget limit and actual spend) side-by-side per category.",
+        "Weekly summary chart renders one bar per week of the current month with total expense amounts.",
+        "All charts are responsive (resize with viewport), include axis labels, tooltips on hover with formatted currency values, and legends.",
+        "Chart data is fetched from the backend insights and analytics query functions via React Query hooks."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add TanStack Query hooks in useQueries.ts for all new backend query functions: getFinancialInsights, getSpendingPatterns, and getMonthlySummary. These hooks must follow the existing query key naming conventions, use the authenticated actor from useActor, and invalidate correctly when expense mutations occur.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Update analytics automatically when new expense is added",
+          "Ensure fast data retrieval"
+        ]
+      },
+      "acceptanceCriteria": [
+        "useFinancialInsightsQuery hook is exported from useQueries.ts and fetches from the getFinancialInsights backend function.",
+        "useSpendingPatternsQuery hook is exported and fetches from the getSpendingPatterns backend function.",
+        "useMonthlySummaryQuery hook is exported and accepts a year-month parameter.",
+        "All three hooks follow the existing query key pattern used by useBudgetAnalyticsQuery.",
+        "Existing expense add/delete mutation hooks invalidate the financial insights and spending patterns query keys on success."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify files listed in frontend.immutablePaths.",
+    "All backend logic must remain in the single actor in backend/main.mo.",
+    "Use stable storage for monthly summary persistence to survive canister upgrades.",
+    "Charts must use a frontend-only charting library (e.g., Recharts); no external API calls for chart rendering.",
+    "New query hooks must be added to the existing useQueries.ts file following established conventions."
+  ],
+  "nonGoals": [
+    "Adding new expense entry UI (assume expenses are already entered via existing mechanisms).",
+    "Machine learning or AI-based prediction models.",
+    "Exporting or downloading chart data.",
+    "Push notifications or email alerts for spending patterns.",
+    "Multi-currency support."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

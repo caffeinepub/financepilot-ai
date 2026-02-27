@@ -1,0 +1,112 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-27T09:58:16.057Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 7,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Create a Financial Insights section on the dashboard page that displays auto-generated insight summary cards. Each card must show one insight: (1) highest spending category this month with amount, (2) month-over-month spending change with percentage and directional arrow, (3) top 3 spending areas as a ranked list with amounts, and (4) weekly spending summary as a compact table or list. Cards must refresh automatically after a new expense is added by invalidating the relevant React Query cache.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/FinancialInsights.tsx",
+          "frontend/src/pages/Dashboard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/FinancialInsights.tsx",
+          "frontend/src/pages/Dashboard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Create a Spending Pattern Analysis section on the dashboard that displays pattern cards for: (1) rising expense categories (badge list of category names with their increase percentage), (2) spending spike alerts (list of flagged categories or individual expenses with spike amounts), and (3) a visual top-3 spending areas breakdown. If no patterns are detected, show a neutral 'No unusual patterns detected' state for each card.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/SpendingPatterns.tsx",
+          "frontend/src/pages/Dashboard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/SpendingPatterns.tsx",
+          "frontend/src/pages/Dashboard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Build a Visual Analytics page (or dedicated tab/section accessible from the dashboard or navigation) containing four interactive charts using a charting library (Recharts or similar): (1) a line chart showing monthly spending trend over the last 6 months, (2) a bar chart comparing per-category spending for the current month, (3) a grouped or stacked bar chart comparing budget limit vs. actual spending per category, and (4) a bar or column chart showing weekly expense totals for the current month. Charts must be responsive and labeled with currency-formatted values.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Analytics.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/Header.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Analytics.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/Header.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Add TanStack Query hooks in useQueries.ts for all new backend query functions: getFinancialInsights, getSpendingPatterns, and getMonthlySummary. These hooks must follow the existing query key naming conventions, use the authenticated actor from useActor, and invalidate correctly when expense mutations occur.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useQueries.ts"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Extend the backend actor to compute and expose financial insights as a query function. The function must return: (1) the highest spending category for the current month, (2) total spending for the current month vs. the previous month, (3) percentage increase or decrease in spending between the two months, and (4) a weekly spending summary (total per week for the current month, indexed by week number). Derive all values from existing expense records stored in stable state.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Extend the backend actor to compute and expose spending pattern analysis as a query function. The function must return: (1) rising expense categories (categories whose spending increased month-over-month), (2) unusual spending spikes (any single expense or weekly total that exceeds 2× the category's average weekly spend), and (3) the top 3 spending categories by total amount for the current month.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Store per-month spending summaries in stable storage on the backend. After any expense is added or modified, recompute and persist a monthly summary record containing: total spend, per-category totals, and week-by-week totals for that month. Expose a query to retrieve the summary for any given year-month key.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/FinancialInsights.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/SpendingPatterns.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/Analytics.tsx",
+    "frontend/src/pages/Dashboard.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

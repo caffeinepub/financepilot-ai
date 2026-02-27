@@ -1,0 +1,85 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-financial-insights-section-on-the-dashboard-page-that-displays-auto-generated-insight-summary-cards-each-card-must-show-one-insight-1-highest-spending-category-this-month-with-amount-2-month-over-month-spending-change-with-percentage-and-directional-arrow-3-top-3-spending-areas-as-a-ranked-list-with-amounts-and-4-weekly-spending-summary-as-a-compact-table-or-list-cards-must-refresh-automatically-after-a-new-expense-is-added-by-invalidating-the-relevant-react-query-cache",
+      "featureTitle": "Create a Financial Insights section on the dashboard page that displays auto-generated insight summary cards. Each card must show one insight: (1) highest spending category this month with amount, (2) month-over-month spending change with percentage and directional arrow, (3) top 3 spending areas as a ranked list with amounts, and (4) weekly spending summary as a compact table or list. Cards must refresh automatically after a new expense is added by invalidating the relevant React Query cache.",
+      "files": [
+        "frontend/src/components/FinancialInsights.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-spending-pattern-analysis-section-on-the-dashboard-that-displays-pattern-cards-for-1-rising-expense-categories-badge-list-of-category-names-with-their-increase-percentage-2-spending-spike-alerts-list-of-flagged-categories-or-individual-expenses-with-spike-amounts-and-3-a-visual-top-3-spending-areas-breakdown-if-no-patterns-are-detected-show-a-neutral-no-unusual-patterns-detected-state-for-each-card",
+      "featureTitle": "Create a Spending Pattern Analysis section on the dashboard that displays pattern cards for: (1) rising expense categories (badge list of category names with their increase percentage), (2) spending spike alerts (list of flagged categories or individual expenses with spike amounts), and (3) a visual top-3 spending areas breakdown. If no patterns are detected, show a neutral 'No unusual patterns detected' state for each card.",
+      "files": [
+        "frontend/src/components/SpendingPatterns.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-visual-analytics-page-or-dedicated-tab-section-accessible-from-the-dashboard-or-navigation-containing-four-interactive-charts-using-a-charting-library-recharts-or-similar-1-a-line-chart-showing-monthly-spending-trend-over-the-last-6-months-2-a-bar-chart-comparing-per-category-spending-for-the-current-month-3-a-grouped-or-stacked-bar-chart-comparing-budget-limit-vs-actual-spending-per-category-and-4-a-bar-or-column-chart-showing-weekly-expense-totals-for-the-current-month-charts-must-be-responsive-and-labeled-with-currency-formatted-values",
+      "featureTitle": "Build a Visual Analytics page (or dedicated tab/section accessible from the dashboard or navigation) containing four interactive charts using a charting library (Recharts or similar): (1) a line chart showing monthly spending trend over the last 6 months, (2) a bar chart comparing per-category spending for the current month, (3) a grouped or stacked bar chart comparing budget limit vs. actual spending per category, and (4) a bar or column chart showing weekly expense totals for the current month. Charts must be responsive and labeled with currency-formatted values.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/pages/Analytics.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-tanstack-query-hooks-in-usequeries-ts-for-all-new-backend-query-functions-getfinancialinsights-getspendingpatterns-and-getmonthlysummary-these-hooks-must-follow-the-existing-query-key-naming-conventions-use-the-authenticated-actor-from-useactor-and-invalidate-correctly-when-expense-mutations-occur",
+      "featureTitle": "Add TanStack Query hooks in useQueries.ts for all new backend query functions: getFinancialInsights, getSpendingPatterns, and getMonthlySummary. These hooks must follow the existing query key naming conventions, use the authenticated actor from useActor, and invalidate correctly when expense mutations occur.",
+      "files": [
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

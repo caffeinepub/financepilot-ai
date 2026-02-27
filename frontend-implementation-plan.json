@@ -1,0 +1,102 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add Financial Insights Engine, Spending Pattern Analysis, and Visual Analytics",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "summary": "Create Financial Insights section on dashboard displaying auto-generated insight cards for highest spending category, month-over-month changes, top 3 areas, and weekly summary",
+      "acceptanceCriteria": [
+        "A dedicated 'Financial Insights' section appears on the Dashboard page below existing budget overview components.",
+        "Four insight cards are rendered: highest category, month-over-month change, top 3 areas, and weekly summary.",
+        "Month-over-month card shows a green downward arrow for decreases and a red upward arrow for increases.",
+        "Top 3 spending areas card shows rank, category name, and formatted currency amount.",
+        "Weekly summary card shows each week's index (e.g., Week 1, Week 2) and its total spend.",
+        "After any expense mutation, the insights query key is invalidated so cards re-fetch updated data automatically."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FinancialInsights.tsx",
+          "operation": "create",
+          "description": "Create a component that fetches financial insights via useFinancialInsightsQuery and renders four insight cards: (1) highest spending category with amount, (2) month-over-month spending change with percentage and directional arrow (green down or red up), (3) top 3 spending areas as a ranked list with amounts, and (4) weekly spending summary as a compact table. Use currency formatting from budgetUtils and ensure the component handles loading and error states gracefully."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Import and render the FinancialInsights component below the existing BudgetOverview and BudgetAlertCards sections. Position it within the main dashboard grid layout so it appears as a dedicated section under the heading 'Financial Insights'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create Spending Pattern Analysis section displaying pattern cards for rising categories, spending spike alerts, and visual top-3 breakdown",
+      "acceptanceCriteria": [
+        "A 'Spending Patterns' section is rendered on the Dashboard below the Financial Insights section.",
+        "Rising categories are shown as colored badges listing each category name and its month-over-month percentage increase.",
+        "Spending spikes section lists each flagged item with category name, spike amount, and how much it exceeds the average.",
+        "Each card shows a neutral empty state message when no patterns are detected.",
+        "Pattern data is fetched via a dedicated React Query hook connected to the backend spending pattern analysis query."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SpendingPatterns.tsx",
+          "operation": "create",
+          "description": "Create a component that fetches spending pattern analysis via useSpendingPatternsQuery and renders three pattern cards: (1) rising expense categories displayed as colored badges with category names and percentage increases, (2) spending spike alerts listing flagged categories or expenses with spike amounts and how much they exceed the average, and (3) a visual top-3 spending areas breakdown. Each card must show a neutral 'No unusual patterns detected' state when no data is present. Use Tailwind CSS for badge styling and currency formatting utilities."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Import and render the SpendingPatterns component below the FinancialInsights section. Position it within the main dashboard layout under the heading 'Spending Patterns'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Build Visual Analytics page with four interactive charts: monthly spending trend line, category comparison bar, budget vs actual comparison, and weekly expense summary",
+      "acceptanceCriteria": [
+        "A Visual Analytics route/page is accessible from the app navigation header.",
+        "Monthly trend line chart renders up to 6 data points (one per month) on the X-axis with total spend on the Y-axis.",
+        "Category bar chart renders one bar per expense category for the current month, sorted descending by amount.",
+        "Budget vs. actual chart renders paired bars (budget limit and actual spend) side-by-side per category.",
+        "Weekly summary chart renders one bar per week of the current month with total expense amounts.",
+        "All charts are responsive (resize with viewport), include axis labels, tooltips on hover with formatted currency values, and legends.",
+        "Chart data is fetched from the backend insights and analytics query functions via React Query hooks."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Analytics.tsx",
+          "operation": "create",
+          "description": "Create a Visual Analytics page component that renders four interactive charts using Recharts: (1) a responsive line chart showing monthly spending trend over the last 6 months (fetch historical data by calling getMonthSummary for each of the last 6 months), (2) a bar chart comparing per-category spending for the current month (from useFinancialInsightsQuery or useBudgetAnalyticsQuery), (3) a grouped bar chart comparing budget limit vs. actual spending per category (fetch limits from useBudgetLimitsQuery and actuals from useBudgetAnalyticsQuery), and (4) a bar chart showing weekly expense totals for the current month (from useFinancialInsightsQuery weeklySummary). All charts must be responsive, include axis labels, tooltips with currency-formatted values, and legends. Wrap the page in a standard layout with a page header titled 'Visual Analytics'."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import the Analytics page component and register a new route at '/analytics' in the TanStack Router configuration. Ensure the route is accessible to authenticated users only and follows the same layout/wrapper pattern as existing routes."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Add a navigation link for 'Analytics' to both desktop and mobile navigation menus, pointing to the '/analytics' route. Position it alongside existing links for Dashboard and Budget."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add TanStack Query hooks for getFinancialInsights, getSpendingPatterns, and getMonthlySummary backend functions with correct invalidation on expense mutations",
+      "acceptanceCriteria": [
+        "useFinancialInsightsQuery hook is exported from useQueries.ts and fetches from the getFinancialInsights backend function.",
+        "useSpendingPatternsQuery hook is exported and fetches from the getSpendingPatterns backend function.",
+        "useMonthlySummaryQuery hook is exported and accepts a year-month parameter.",
+        "All three hooks follow the existing query key pattern used by useBudgetAnalyticsQuery.",
+        "Existing expense add/delete mutation hooks invalidate the financial insights and spending patterns query keys on success."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add three new query hooks: (1) useFinancialInsightsQuery that calls actor.getFinancialInsights() with query key ['financialInsights'], (2) useSpendingPatternsQuery that calls actor.getSpendingPatternAnalysis() with query key ['spendingPatterns'], and (3) useMonthlySummaryQuery(year: bigint, month: bigint) that calls actor.getMonthSummary(year, month) with query key ['monthSummary', year.toString(), month.toString()]. Follow the existing pattern used by useBudgetAnalyticsQuery, ensuring proper actor dependency checks and typing. Also create or modify any existing expense mutation hooks (e.g., useAddExpenseMutation) to invalidate query keys ['financialInsights'] and ['spendingPatterns'] on success using queryClient.invalidateQueries."
+        }
+      ]
+    }
+  ]
+}

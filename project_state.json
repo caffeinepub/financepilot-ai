@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "FinancePilot AI app extension with intelligent budget management, spending monitoring, alert system, visual indicators, and financial insights/analytics. Users can set monthly and category-specific budgets, monitor spending progress, receive tiered alerts at 80%/90%/100% thresholds, view real-time dashboard updates with progress bars and color-coded warnings, and access visual analytics including spending trend charts, category comparison bar charts, budget vs actual comparisons, and weekly summaries. An insights engine surfaces top spending categories, month-over-month comparisons, spending spikes, and pattern analysis.",
+  "architectural_notes": [
+    "Budget and alert data must be stored per-user securely",
+    "Real-time dashboard updates required after each expense entry",
+    "Tiered alert thresholds: 80% warning, 90% high warning, 100%+ overspending",
+    "Monthly summaries must be stored in stable storage for historical comparisons and trend analysis",
+    "Charts and analytics must refresh automatically on each new expense entry"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-add-a-budget-management-page-or-modal-panel-in-the-frontend-where-users-can-1-set-or-edit-the-total-monthly-spending-limit-2-set-or-edit-category-specific-budget-limits-for-food-transport-bills-shopping-entertainment-and-other-include-a-form-with-numeric-inputs-per-category-and-a-save-button-show-current-saved-budget-values-pre-populated-in-the-form-inputs",
+      "title": "Add a Budget Management page (or modal panel) in the frontend where users can: (1) set or edit the total monthly spending limit, (2) set or edit category-specific budget limits for food, transport, bills, shopping, entertainment, and other. Include a form with numeric inputs per category and a save button. Show current saved budget values pre-populated in the form inputs.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-budget-overview-section-to-the-dashboard-that-displays-total-spending-vs-total-monthly-budget-remaining-balance-and-overall-usage-percentage-show-a-horizontal-progress-bar-for-overall-budget-usage-colored-green-80-yellow-80-99-or-red-100-additionally-display-a-progress-bar-row-for-each-category-that-has-a-budget-set-showing-category-name-spent-limit-amounts-remaining-balance-and-a-color-coded-progress-bar-using-the-same-threshold-colors",
+      "title": "Add a Budget Overview section to the dashboard that displays: total spending vs. total monthly budget, remaining balance, and overall usage percentage. Show a horizontal progress bar for overall budget usage colored green (< 80%), yellow (80–99%), or red (≥ 100%). Additionally, display a progress bar row for each category that has a budget set, showing category name, spent/limit amounts, remaining balance, and a color-coded progress bar using the same threshold colors.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-alert-cards-section-to-the-dashboard-that-renders-notification-cards-for-any-budget-threshold-breach-show-one-card-for-the-overall-monthly-budget-if-its-alert-level-is-warning-high-warning-or-overspending-show-one-card-per-category-that-has-breached-a-threshold-each-card-must-display-the-alert-level-label-the-affected-budget-name-and-current-usage-percentage-cards-use-distinct-background-border-colors-yellow-for-warning-orange-for-high-warning-and-red-for-overspending-dismiss-alerts-once-budget-usage-drops-below-threshold",
+      "title": "Add an Alert Cards section to the dashboard that renders notification cards for any budget threshold breach. Show one card for the overall monthly budget if its alert level is WARNING, HIGH_WARNING, or OVERSPENDING. Show one card per category that has breached a threshold. Each card must display the alert level label, the affected budget name, and current usage percentage. Cards use distinct background/border colors: yellow for WARNING, orange for HIGH_WARNING, and red for OVERSPENDING. Dismiss alerts once budget usage drops below threshold.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-financial-insights-section-on-the-dashboard-page-that-displays-auto-generated-insight-summary-cards-each-card-must-show-one-insight-1-highest-spending-category-this-month-with-amount-2-month-over-month-spending-change-with-percentage-and-directional-arrow-3-top-3-spending-areas-as-a-ranked-list-with-amounts-and-4-weekly-spending-summary-as-a-compact-table-or-list-cards-must-refresh-automatically-after-a-new-expense-is-added-by-invalidating-the-relevant-react-query-cache",
+      "title": "Create a Financial Insights section on the dashboard page that displays auto-generated insight summary cards. Each card must show one insight: (1) highest spending category this month with amount, (2) month-over-month spending change with percentage and directional arrow, (3) top 3 spending areas as a ranked list with amounts, and (4) weekly spending summary as a compact table or list. Cards must refresh automatically after a new expense is added by invalidating the relevant React Query cache.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-spending-pattern-analysis-section-on-the-dashboard-that-displays-pattern-cards-for-1-rising-expense-categories-badge-list-of-category-names-with-their-increase-percentage-2-spending-spike-alerts-list-of-flagged-categories-or-individual-expenses-with-spike-amounts-and-3-a-visual-top-3-spending-areas-breakdown-if-no-patterns-are-detected-show-a-neutral-no-unusual-patterns-detected-state-for-each-card",
+      "title": "Create a Spending Pattern Analysis section on the dashboard that displays pattern cards for: (1) rising expense categories (badge list of category names with their increase percentage), (2) spending spike alerts (list of flagged categories or individual expenses with spike amounts), and (3) a visual top-3 spending areas breakdown. If no patterns are detected, show a neutral 'No unusual patterns detected' state for each card.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-visual-analytics-page-or-dedicated-tab-section-accessible-from-the-dashboard-or-navigation-containing-four-interactive-charts-using-a-charting-library-recharts-or-similar-1-a-line-chart-showing-monthly-spending-trend-over-the-last-6-months-2-a-bar-chart-comparing-per-category-spending-for-the-current-month-3-a-grouped-or-stacked-bar-chart-comparing-budget-limit-vs-actual-spending-per-category-and-4-a-bar-or-column-chart-showing-weekly-expense-totals-for-the-current-month-charts-must-be-responsive-and-labeled-with-currency-formatted-values",
+      "title": "Build a Visual Analytics page (or dedicated tab/section accessible from the dashboard or navigation) containing four interactive charts using a charting library (Recharts or similar): (1) a line chart showing monthly spending trend over the last 6 months, (2) a bar chart comparing per-category spending for the current month, (3) a grouped or stacked bar chart comparing budget limit vs. actual spending per category, and (4) a bar or column chart showing weekly expense totals for the current month. Charts must be responsive and labeled with currency-formatted values.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-tanstack-query-hooks-in-usequeries-ts-for-all-new-backend-query-functions-getfinancialinsights-getspendingpatterns-and-getmonthlysummary-these-hooks-must-follow-the-existing-query-key-naming-conventions-use-the-authenticated-actor-from-useactor-and-invalidate-correctly-when-expense-mutations-occur",
+      "title": "Add TanStack Query hooks in useQueries.ts for all new backend query functions: getFinancialInsights, getSpendingPatterns, and getMonthlySummary. These hooks must follow the existing query key naming conventions, use the authenticated actor from useActor, and invalidate correctly when expense mutations occur.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Budget management: set total monthly spending limit, category-specific budgets, edit/update anytime, view remaining balance",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Spending monitoring: auto-calculate total spending vs budget, show remaining amount and usage percentage on dashboard",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Alert system: trigger warnings at 80% (warning), 90% (high warning), and 100%+ (overspending alert) of budget",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Notification display: alert cards on dashboard, highlight overspending categories, real-time update after each expense entry",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Data storage: store budget limits and category budgets per user, save alert status securely",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "UX: progress bars for budget usage, clear warning colors (green/yellow/red), simple visual indicators",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Extend the backend actor to store per-user budget data: a total monthly spending limit (Nat) and a map of category-specific budget limits (e.g., food, transport, bills, shopping, entertainment, other). Provide update functions to set/edit the total monthly budget and individual category budgets. Persist data in stable storage so it survives canister upgrades.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add backend query functions to calculate and return spending analytics: total spending for the current month, remaining monthly budget balance, overall budget usage percentage, per-category spending totals and remaining balances, and per-category budget usage percentages. Derive these values from the existing expense records and the stored budget limits.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add backend logic to derive and store alert status for the total monthly budget and for each category budget. Alert levels are: SAFE (< 80%), WARNING (≥ 80% and < 90%), HIGH_WARNING (≥ 90% and < 100%), and OVERSPENDING (≥ 100%). Expose a query function that returns the current alert level for the overall budget and per-category alert levels. Save the last computed alert status in stable storage.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Financial Insights Engine: auto-generate insights for highest spending category this month, monthly spending comparison with previous month, percentage increase/decrease in spending, and weekly spending summary.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Spending Pattern Analysis: detect rising expense categories, identify unusual spending spikes, and show top 3 spending areas.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Visual Analytics Charts: monthly spending trend line chart, category comparison bar chart, budget vs actual spending comparison chart, and weekly expense summary chart.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Dashboard Display: show insights in summary cards, highlight important financial changes, and auto-update analytics when a new expense is added.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Data Handling: store monthly summaries, generate real-time calculations, and ensure fast data retrieval for analytics.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Extend the backend actor to compute and expose financial insights as a query function. The function must return: (1) the highest spending category for the current month, (2) total spending for the current month vs. the previous month, (3) percentage increase or decrease in spending between the two months, and (4) a weekly spending summary (total per week for the current month, indexed by week number). Derive all values from existing expense records stored in stable state.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Extend the backend actor to compute and expose spending pattern analysis as a query function. The function must return: (1) rising expense categories (categories whose spending increased month-over-month), (2) unusual spending spikes (any single expense or weekly total that exceeds 2× the category's average weekly spend), and (3) the top 3 spending categories by total amount for the current month.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Store per-month spending summaries in stable storage on the backend. After any expense is added or modified, recompute and persist a monthly summary record containing: total spend, per-category totals, and week-by-week totals for that month. Expose a query to retrieve the summary for any given year-month key.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "FinancePilot AI",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
